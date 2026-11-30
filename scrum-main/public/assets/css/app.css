@@ -1,0 +1,202 @@
+/* public/assets/css/app.css — стили «Канбан» поверх Bootstrap 5.3.
+   Подключается ПОСЛЕ bootstrap.min.css. Файлы Bootstrap не правим. */
+
+/* ==========================================================================
+   1. Токены дизайна (docs/09-design/ui-kit.md) и переопределение --bs-*
+   ========================================================================== */
+:root {
+  --kb-primary: #0D6EFD;
+  --kb-primary-hover: #0B5ED7;
+  --kb-success: #198754;
+  --kb-warning: #FFC107;
+  --kb-danger: #DC3545;
+  --kb-text: #212529;
+  --kb-muted: #6C757D;        /* только на белом фоне (4.69:1); на фоне страницы 4.45:1 */
+  --kb-border: #DEE2E6;
+  --kb-bg: #F8F9FA;
+  --kb-link: #0A58CA;         /* ссылки на фоне страницы: у primary там 4.23:1, у этого оттенка больше 4.5:1 */
+  --kb-radius: 6px;
+  --kb-radius-lg: 8px;
+  --kb-control-h: 44px;       /* высота кнопок и полей по UI-kit */
+
+  /* Переменные Bootstrap, которые мы переопределяем */
+  --bs-body-font-family: "Noto Sans", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.5;
+  --bs-body-color: var(--kb-text);
+  --bs-body-color-rgb: 33, 37, 41;   /* от него считаются text-body-secondary и др. */
+  --bs-heading-color: var(--kb-text);
+  --bs-body-bg: var(--kb-bg);
+  --bs-border-color: var(--kb-border);
+  --bs-border-radius: var(--kb-radius-lg);
+  --bs-link-color-rgb: 10, 88, 202;
+  --bs-link-hover-color-rgb: 8, 66, 152;
+  --bs-primary: var(--kb-primary);
+  --bs-primary-rgb: 13, 110, 253;
+}
+
+/* ==========================================================================
+   2. Типографика: h1 32/40, h2 24/32, body 16/24, small 14/20
+   ========================================================================== */
+h1, .h1 { font-size: 2rem;   line-height: 2.5rem; font-weight: 600; }
+h2, .h2 { font-size: 1.5rem; line-height: 2rem;   font-weight: 600; }
+h3, .h3 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+small, .small { font-size: .875rem; line-height: 1.25rem; }
+
+:focus-visible { outline: 3px solid rgba(13, 110, 253, .45); outline-offset: 2px; }
+
+/* ==========================================================================
+   3. Кнопки: высота 44 px, радиус 6, состояния Default / Hover / Disabled
+   ========================================================================== */
+.btn {
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: .625rem;
+  --bs-btn-border-radius: var(--kb-radius);
+  --bs-btn-disabled-opacity: .5;
+  min-height: var(--kb-control-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary {
+  --bs-btn-bg: var(--kb-primary);
+  --bs-btn-border-color: var(--kb-primary);
+  --bs-btn-hover-bg: var(--kb-primary-hover);
+  --bs-btn-hover-border-color: var(--kb-primary-hover);
+  --bs-btn-active-bg: #0A58CA;
+  --bs-btn-active-border-color: #0A58CA;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--kb-link);
+  --bs-btn-border-color: var(--kb-primary);
+  --bs-btn-hover-bg: var(--kb-primary);
+  --bs-btn-hover-border-color: var(--kb-primary);
+}
+.btn-secondary {              /* «Secondary» из UI-kit: белый фон, рамка color/border */
+  --bs-btn-color: var(--kb-text);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: var(--kb-border);
+  --bs-btn-hover-color: var(--kb-text);
+  --bs-btn-hover-bg: var(--kb-bg);
+  --bs-btn-hover-border-color: var(--kb-border);
+  --bs-btn-active-color: var(--kb-text);
+  --bs-btn-active-bg: var(--kb-border);
+  --bs-btn-active-border-color: var(--kb-border);
+}
+.btn-danger {
+  --bs-btn-bg: var(--kb-danger);
+  --bs-btn-border-color: var(--kb-danger);
+  --bs-btn-hover-bg: #BB2D3B;
+  --bs-btn-hover-border-color: #BB2D3B;
+}
+
+/* ==========================================================================
+   4. Поля форм: подпись сверху, высота 44 px, Focus = рамка primary 2 px
+   ========================================================================== */
+.form-label { font-size: .875rem; line-height: 1.25rem; margin-bottom: .25rem; }
+.form-control, .form-select {
+  min-height: var(--kb-control-h);
+  padding: .75rem;
+  border-radius: var(--kb-radius);
+}
+.form-select { padding-right: 2.25rem; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--kb-primary);
+  box-shadow: 0 0 0 1px var(--kb-primary);
+}
+
+/* ==========================================================================
+   5. Шапка и подвал
+   ========================================================================== */
+.app-navbar { background: #fff; border-bottom: 1px solid var(--kb-border); }
+.app-navbar .navbar-brand { font-size: 1.5rem; font-weight: 600; color: var(--kb-text); }
+.app-navbar .nav-link { color: var(--kb-text); padding: .75rem 0; border-bottom: 2px solid transparent; }
+.app-navbar .nav-link.active { border-bottom-color: var(--kb-primary); font-weight: 600; }
+@media (min-width: 992px) {
+  .app-navbar .nav-link { margin-right: 1.5rem; }
+}
+.avatar {
+  width: 32px; height: 32px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--kb-border); color: var(--kb-text);
+  font-size: .875rem; font-weight: 600;
+}
+.avatar-lg { width: 64px; height: 64px; font-size: 1.5rem; }
+.app-footer { color: var(--kb-text); font-size: .875rem; border-top: 1px solid var(--kb-border); }
+
+.breadcrumb { --bs-breadcrumb-item-active-color: var(--kb-text); --bs-breadcrumb-divider-color: var(--kb-text); font-size: .875rem; }
+
+/* ==========================================================================
+   6. Карточки: сводка, доски, комментарии
+   ========================================================================== */
+.card { --bs-card-bg: #fff; --bs-card-border-color: var(--kb-border); --bs-card-cap-bg: #fff; }
+.card-header { font-weight: 600; }
+.stat-number { font-size: 2rem; line-height: 2.5rem; font-weight: 600; }
+.stat-label { color: var(--kb-muted); }                 /* карточка белая, контраст 4.69:1 */
+.board-card:hover { border-color: var(--kb-primary); }
+.board-card .board-title a { color: var(--kb-text); text-decoration: none; }
+.board-desc, .board-meta { color: var(--kb-muted); }        /* карточка белая, контраст 4.69:1 */
+.board-meta { font-size: .875rem; }
+.comment { display: flex; gap: 1rem; align-items: flex-start; }
+.comment + .comment { margin-top: 1rem; }
+
+/* ==========================================================================
+   7. Бейджи: имя класса = значение ENUM из БД (status, priority).
+      Статус и приоритет всегда написаны словом, цвет только усиливает смысл.
+   ========================================================================== */
+.badge {
+  --bs-badge-padding-x: .5rem;
+  --bs-badge-padding-y: .25rem;
+  --bs-badge-font-size: .875rem;
+  --bs-badge-font-weight: 400;
+  --bs-badge-border-radius: var(--kb-radius);
+  line-height: 1.25rem;
+}
+.status-todo        { background: var(--kb-muted);   color: #fff; }
+.status-in_progress { background: var(--kb-primary); color: #fff; }
+.status-done        { background: var(--kb-success); color: #fff; }
+.priority-high      { background: var(--kb-danger);  color: #fff; }
+.priority-medium    { background: var(--kb-warning); color: var(--kb-text); }   /* белый на жёлтом даёт 1.63:1 */
+.priority-low       { background: var(--kb-success); color: #fff; }
+
+/* ==========================================================================
+   8. Пагинация: зона нажатия 44 px
+   ========================================================================== */
+.pagination {
+  --bs-pagination-color: var(--kb-link);
+  --bs-pagination-active-bg: var(--kb-primary);
+  --bs-pagination-active-border-color: var(--kb-primary);
+  --bs-pagination-border-radius: var(--kb-radius);
+}
+.page-link { min-width: var(--kb-control-h); min-height: var(--kb-control-h); display: flex; align-items: center; justify-content: center; }
+
+/* ==========================================================================
+   9. Таблица: на телефоне каждая строка превращается в карточку.
+      Подпись берётся из атрибута data-label функцией attr().
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .table-cards thead { display: none; }
+  .table-cards tr { display: block; padding: .75rem 1rem; border-bottom: 1px solid var(--kb-border); }
+  .table-cards td { display: block; border: 0; padding: .125rem 0 !important; background: transparent; }
+  .table-cards td[data-label]::before { content: attr(data-label) ": "; color: var(--kb-muted); font-size: .875rem; }
+  .table-cards td.cell-actions { padding-top: .5rem !important; }
+  .table-cards td.cell-actions .btn { width: 100%; }
+}
+
+/* ==========================================================================
+   10. Список «название — значение» в карточке задачи: CSS Grid, две колонки
+       на широком экране и одна на телефоне
+   ========================================================================== */
+.details { display: grid; grid-template-columns: 140px 1fr; gap: .75rem 1rem; margin: 0; align-items: center; }
+.details dt { color: var(--kb-muted); font-weight: 400; }
+.details dd { margin: 0; }
+@media (max-width: 575.98px) {
+  .details { grid-template-columns: 1fr; gap: 0; }
+  .details dd { margin-bottom: .75rem; }
+}
+
+/* Кнопки в шапке страницы на телефоне занимают всю ширину */
+@media (max-width: 575.98px) {
+  .page-actions .btn { width: 100%; }
+}

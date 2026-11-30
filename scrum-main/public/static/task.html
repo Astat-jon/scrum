@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Собрать компоненты Button и Input — Канбан</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 из CDN; integrity защищает от подмены файла -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Наши стили подключаются ПОСЛЕ Bootstrap -->
+  <link href="../assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#content">К основному содержимому</a>
+<header>
+<nav class="navbar navbar-expand-lg app-navbar" aria-label="Основное меню">
+  <div class="container">
+    <a class="navbar-brand" href="layout.html">Канбан</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="layout.html">Доски</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Участники</a></li>
+      </ul>
+      <div class="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+        <span class="avatar" aria-hidden="true">РК</span>
+        <span>Рустам Каримов</span>
+        <span class="badge text-bg-light border">manager</span>
+        <button type="button" class="btn btn-secondary">Выйти</button>
+      </div>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main class="container py-4" id="content">
+  <nav aria-label="Навигационная цепочка">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="layout.html">Доски</a></li>
+      <li class="breadcrumb-item"><a href="tasks.html">Лабораторные работы</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Собрать компоненты Button и Input</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-4">Собрать компоненты Button и Input</h1>
+
+  <div class="row g-4">
+    <section class="col-12 col-lg-8" aria-label="Содержание задачи">
+      <div class="card mb-4">
+        <div class="card-header"><h2 class="h3 mb-0">Описание</h2></div>
+        <div class="card-body">
+          <p class="mb-0">Сделать компоненты с вариантами Default, Hover, Disabled и Error. Подписи у полей обязательны, высота кнопок и полей не менее 44 px.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="h3 mb-0">Комментарии</h2></div>
+        <div class="card-body">
+          <article class="comment">
+            <span class="avatar" aria-hidden="true">ЗС</span>
+            <div>
+              <p class="mb-1"><strong>Зарина Саидова</strong></p>
+              <p class="mb-0">Кнопку Danger лучше показать на экране удаления.</p>
+            </div>
+          </article>
+          <article class="comment">
+            <span class="avatar" aria-hidden="true">МН</span>
+            <div>
+              <p class="mb-1"><strong>Мадина Назарова</strong></p>
+              <p class="mb-0">Исправлю до пятницы.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col-12 col-lg-4" aria-label="Детали задачи">
+      <div class="card mb-3">
+        <div class="card-header"><h2 class="h3 mb-0">Детали</h2></div>
+        <div class="card-body">
+          <dl class="details">
+            <dt>Статус</dt><dd><span class="badge status-in_progress">В работе</span></dd>
+            <dt>Приоритет</dt><dd><span class="badge priority-high">Высокий</span></dd>
+            <dt>Срок</dt><dd>26 ноября</dd>
+            <dt>Исполнитель</dt><dd class="d-flex align-items-center gap-2"><span class="avatar" aria-hidden="true">МН</span>Мадина Назарова</dd>
+          </dl>
+        </div>
+      </div>
+
+      <form class="card card-body mb-3" method="post" action="task.html">
+        <label class="form-label" for="new_status">Новый статус</label>
+        <select class="form-select mb-3" id="new_status" name="status">
+          <option value="todo">К выполнению</option>
+          <option value="in_progress" selected>В работе</option>
+          <option value="done">Готово</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Сменить статус</button>
+      </form>
+
+      <div class="d-grid gap-2">
+        <a class="btn btn-secondary" href="tasks.html">Назад</a>
+        <button type="button" class="btn btn-danger">Удалить задачу</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="app-footer container py-4 text-center">
+  Учебный проект «Канбан», 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задачи — Канбан</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 из CDN; integrity защищает от подмены файла -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Наши стили подключаются ПОСЛЕ Bootstrap -->
+  <link href="../assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#content">К основному содержимому</a>
+<header>
+<nav class="navbar navbar-expand-lg app-navbar" aria-label="Основное меню">
+  <div class="container">
+    <a class="navbar-brand" href="layout.html">Канбан</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="layout.html">Доски</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Участники</a></li>
+      </ul>
+      <div class="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+        <span class="avatar" aria-hidden="true">РК</span>
+        <span>Рустам Каримов</span>
+        <span class="badge text-bg-light border">manager</span>
+        <button type="button" class="btn btn-secondary">Выйти</button>
+      </div>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main class="container py-4" id="content">
+  <nav aria-label="Навигационная цепочка">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="layout.html">Доски</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Лабораторные работы</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3 page-actions">
+    <h1 class="me-auto mb-0">Лабораторные работы</h1>
+    <a class="btn btn-primary" href="#">Создать задачу</a>
+  </div>
+
+  <form class="card card-body mb-3" method="get" action="tasks.html" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-5">
+        <label class="form-label" for="q">Поиск по названию</label>
+        <input class="form-control" type="search" id="q" name="q" placeholder="Название задачи">
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label" for="assignee_id">Исполнитель</label>
+        <select class="form-select" id="assignee_id" name="assignee_id">
+          <option value="">Все участники</option>
+          <option value="1">Зарина Саидова</option>
+          <option value="2">Фарход Рахимов</option>
+          <option value="3">Джамшед Гуломов</option>
+          <option value="4">Мадина Назарова</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="status">Статус</label>
+        <select class="form-select" id="status" name="status">
+          <option value="">Все</option>
+          <option value="todo">К выполнению</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Готово</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-2 d-grid"><button class="btn btn-primary" type="submit">Найти</button></div>
+    </div>
+  </form>
+
+  <section aria-labelledby="list-title">
+    <h2 class="visually-hidden" id="list-title">Список задач</h2>
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 table-cards">
+          <caption class="visually-hidden">Задачи доски «Лабораторные работы»</caption>
+          <thead>
+            <tr>
+              <th scope="col">Задача</th><th scope="col">Исполнитель</th><th scope="col">Срок</th>
+              <th scope="col">Приоритет</th><th scope="col">Статус</th>
+              <th scope="col"><span class="visually-hidden">Действия</span></th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td data-label="Задача"><a href="task.html">Макет страницы входа</a></td>
+          <td data-label="Исполнитель"><div class="d-inline-flex align-items-center gap-2"><span class="avatar" aria-hidden="true">ЗС</span>Зарина Саидова</div></td>
+          <td data-label="Срок">до 28 нояб.</td>
+          <td data-label="Приоритет"><span class="badge priority-high">Высокий</span></td>
+          <td data-label="Статус"><span class="badge status-todo">К выполнению</span></td>
+          <td class="text-end cell-actions"><a class="btn btn-outline-primary" href="task.html">Открыть<span class="visually-hidden">: Макет страницы входа</span></a></td>
+        </tr>
+        <tr>
+          <td data-label="Задача"><a href="task.html">Описать роли manager и member</a></td>
+          <td data-label="Исполнитель"><div class="d-inline-flex align-items-center gap-2"><span class="avatar" aria-hidden="true">ФР</span>Фарход Рахимов</div></td>
+          <td data-label="Срок">до 30 нояб.</td>
+          <td data-label="Приоритет"><span class="badge priority-medium">Средний</span></td>
+          <td data-label="Статус"><span class="badge status-todo">К выполнению</span></td>
+          <td class="text-end cell-actions"><a class="btn btn-outline-primary" href="task.html">Открыть<span class="visually-hidden">: Описать роли manager и member</span></a></td>
+        </tr>
+        <tr>
+          <td data-label="Задача"><a href="task.html">Настроить репозиторий и теги</a></td>
+          <td data-label="Исполнитель"><div class="d-inline-flex align-items-center gap-2"><span class="avatar" aria-hidden="true">ДГ</span>Джамшед Гуломов</div></td>
+          <td data-label="Срок">до 2 дек.</td>
+          <td data-label="Приоритет"><span class="badge priority-low">Низкий</span></td>
+          <td data-label="Статус"><span class="badge status-todo">К выполнению</span></td>
+          <td class="text-end cell-actions"><a class="btn btn-outline-primary" href="task.html">Открыть<span class="visually-hidden">: Настроить репозиторий и теги</span></a></td>
+        </tr>
+        <tr>
+          <td data-label="Задача"><a href="task.html">Собрать компоненты Button и Input</a></td>
+          <td data-label="Исполнитель"><div class="d-inline-flex align-items-center gap-2"><span class="avatar" aria-hidden="true">МН</span>Мадина Назарова</div></td>
+          <td data-label="Срок">до 26 нояб.</td>
+          <td data-label="Приоритет"><span class="badge priority-high">Высокий</span></td>
+          <td data-label="Статус"><span class="badge status-in_progress">В работе</span></td>
+          <td class="text-end cell-actions"><a class="btn btn-outline-primary" href="task.html">Открыть<span class="visually-hidden">: Собрать компоненты Button и Input</span></a></td>
+        </tr>
+        <tr>
+          <td data-label="Задача"><a href="task.html">Проверить контраст цветов</a></td>
+          <td data-label="Исполнитель"><div class="d-inline-flex align-items-center gap-2"><span class="avatar" aria-hidden="true">ЗС</span>Зарина Саидова</div></td>
+          <td data-label="Срок">до 27 нояб.</td>
+          <td data-label="Приоритет"><span class="badge priority-medium">Средний</span></td>
+          <td data-label="Статус"><span class="badge status-in_progress">В работе</span></td>
+          <td class="text-end cell-actions"><a class="btn btn-outline-primary" href="task.html">Открыть<span class="visually-hidden">: Проверить контраст цветов</span></a></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
+    <p class="mb-0">Найдено: 7</p>
+    <nav aria-label="Страницы">
+      <ul class="pagination mb-0">
+        <li class="page-item disabled"><span class="page-link">Назад</span></li>
+        <li class="page-item active"><a class="page-link" href="tasks.html?page=1" aria-current="page">1</a></li>
+        <li class="page-item"><a class="page-link" href="tasks.html?page=2">2</a></li>
+        <li class="page-item"><a class="page-link" href="tasks.html?page=2">Вперёд</a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<footer class="app-footer container py-4 text-center">
+  Учебный проект «Канбан», 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

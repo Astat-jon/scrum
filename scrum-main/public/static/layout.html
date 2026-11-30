@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доски — Канбан</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 из CDN; integrity защищает от подмены файла -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Наши стили подключаются ПОСЛЕ Bootstrap -->
+  <link href="../assets/css/app.css" rel="stylesheet">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#content">К основному содержимому</a>
+<header>
+<nav class="navbar navbar-expand-lg app-navbar" aria-label="Основное меню">
+  <div class="container">
+    <a class="navbar-brand" href="layout.html">Канбан</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="layout.html">Доски</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Участники</a></li>
+      </ul>
+      <div class="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+        <span class="avatar" aria-hidden="true">РК</span>
+        <span>Рустам Каримов</span>
+        <span class="badge text-bg-light border">manager</span>
+        <button type="button" class="btn btn-secondary">Выйти</button>
+      </div>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main class="container py-4" id="content">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-4 page-actions">
+    <h1 class="me-auto mb-0">Доски</h1>
+    <a class="btn btn-primary" href="#">Создать доску</a>
+  </div>
+
+  <section aria-labelledby="stat-title" class="mb-4">
+    <h2 class="visually-hidden" id="stat-title">Сводка по задачам</h2>
+    <div class="row g-3">
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100"><div class="card-body">
+          <div class="stat-number">3</div><div class="stat-label">К выполнению</div>
+        </div></div>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100"><div class="card-body">
+          <div class="stat-number">2</div><div class="stat-label">В работе</div>
+        </div></div>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100"><div class="card-body">
+          <div class="stat-number">2</div><div class="stat-label">Готово</div>
+        </div></div>
+      </div>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card stat-card h-100"><div class="card-body">
+          <div class="stat-number">4</div><div class="stat-label">Участников</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="boards-title">
+    <h2 class="visually-hidden" id="boards-title">Список досок</h2>
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-xl-4">
+        <article class="card board-card h-100"><div class="card-body d-flex flex-column gap-2">
+          <h3 class="h2 board-title mb-0"><a class="stretched-link" href="tasks.html">Лабораторные работы</a></h3>
+          <p class="board-desc mb-0">Дизайн, вёрстка и сдача по тегам</p>
+          <p class="board-meta mt-auto mb-0 d-flex gap-3"><span>7 задач</span><span>4 участника</span></p>
+        </div></article>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <article class="card board-card h-100"><div class="card-body d-flex flex-column gap-2">
+          <h3 class="h2 board-title mb-0"><a class="stretched-link" href="tasks.html">Запуск мобильного приложения</a></h3>
+          <p class="board-desc mb-0">План релиза и тестирование</p>
+          <p class="board-meta mt-auto mb-0 d-flex gap-3"><span>27 задач</span><span>6 участников</span></p>
+        </div></article>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <article class="card board-card h-100"><div class="card-body d-flex flex-column gap-2">
+          <h3 class="h2 board-title mb-0"><a class="stretched-link" href="tasks.html">Дипломный проект</a></h3>
+          <p class="board-desc mb-0">Главы, источники и защита</p>
+          <p class="board-meta mt-auto mb-0 d-flex gap-3"><span>9 задач</span><span>2 участника</span></p>
+        </div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer container py-4 text-center">
+  Учебный проект «Канбан», 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
