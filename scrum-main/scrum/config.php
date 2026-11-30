@@ -7,6 +7,18 @@
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 error_reporting(E_ALL);
+register_shutdown_function(static function () {
+    $error = error_get_last();
+    $fatal_types = [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR];
+    if ($error && in_array($error['type'], $fatal_types, true)) {
+        error_log(sprintf('Fatal application error at %s:%d: %s', $error['file'], $error['line'], $error['message']));
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: text/plain; charset=UTF-8');
+        }
+        echo 'This page could not be loaded. Please try again.';
+    }
+});
 
 $database_path = getenv('SQLITE_PATH') ?: dirname(__DIR__) . '/data/scrum.sqlite';
 $database_dir = dirname($database_path);
@@ -25,7 +37,10 @@ try {
     if (!$has_schema) {
         $pdo->exec(file_get_contents(__DIR__ . '/database/sqlite-schema.sql'));
     }
-    $pdo->exec('CREATE TABLE IF NOT EXISTS app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    $has_metadata = $pdo->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='app_metadata'")->fetchColumn();
+    if (!$has_metadata) {
+        $pdo->exec('CREATE TABLE app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    }
 
     $seed_version = $pdo->query("SELECT value FROM app_metadata WHERE key='demo_seed_version'")->fetchColumn();
     if ($seed_version !== '1') {
@@ -112,7 +127,10 @@ try {
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     $pdo->exec('PRAGMA busy_timeout = 5000');
-    $pdo->exec('CREATE TABLE IF NOT EXISTS app_sessions (id TEXT PRIMARY KEY, data BLOB NOT NULL, updated_at INTEGER NOT NULL)');
+    $has_sessions = $pdo->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='app_sessions'")->fetchColumn();
+    if (!$has_sessions) {
+        $pdo->exec('CREATE TABLE app_sessions (id TEXT PRIMARY KEY, data BLOB NOT NULL, updated_at INTEGER NOT NULL)');
+    }
     $session_handler = new class($pdo) implements SessionHandlerInterface {
         private PDO $pdo;
 
