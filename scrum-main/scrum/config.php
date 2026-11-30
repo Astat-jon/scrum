@@ -1,16 +1,4 @@
 <?php
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    $request_is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-    session_set_cookie_params([
-        'lifetime' => 0,
-        'path' => '/',
-        'secure' => $request_is_https,
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
-    session_start();
-}
 
 /* =========================================
    SQLITE DATABASE
@@ -120,6 +108,60 @@ try {
     error_log('Application database initialization failed: ' . $error->getMessage());
     http_response_code(500);
     exit('The service is temporarily unavailable. Please try again later.');
+}
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    $pdo->exec('PRAGMA busy_timeout = 5000');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS app_sessions (id TEXT PRIMARY KEY, data BLOB NOT NULL, updated_at INTEGER NOT NULL)');
+    $session_handler = new class($pdo) implements SessionHandlerInterface {
+        private PDO $pdo;
+
+        public function __construct(PDO $pdo) {
+            $this->pdo = $pdo;
+        }
+
+        public function open(string $path, string $name): bool {
+            return true;
+        }
+
+        public function close(): bool {
+            return true;
+        }
+
+        public function read(string $id): string|false {
+            $statement = $this->pdo->prepare('SELECT data FROM app_sessions WHERE id=? AND updated_at>=?');
+            $statement->execute([$id, time() - (int)ini_get('session.gc_maxlifetime')]);
+            $data = $statement->fetchColumn();
+            return $data === false ? '' : (string)$data;
+        }
+
+        public function write(string $id, string $data): bool {
+            $statement = $this->pdo->prepare('INSERT INTO app_sessions(id,data,updated_at) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at');
+            return $statement->execute([$id, $data, time()]);
+        }
+
+        public function destroy(string $id): bool {
+            $statement = $this->pdo->prepare('DELETE FROM app_sessions WHERE id=?');
+            return $statement->execute([$id]);
+        }
+
+        public function gc(int $max_lifetime): int|false {
+            $statement = $this->pdo->prepare('DELETE FROM app_sessions WHERE updated_at<?');
+            return $statement->execute([time() - $max_lifetime]) ? $statement->rowCount() : false;
+        }
+    };
+
+    session_set_save_handler($session_handler, true);
+    $request_is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $request_is_https,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
 }
 
 /* =========================================
