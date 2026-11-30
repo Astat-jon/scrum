@@ -15,7 +15,7 @@ $err = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
+    $email = strtolower(trim($_POST['email'] ?? ''));
     $pass = $_POST['password'] ?? '';
 
     if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pass) < 6) {
@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare('INSERT INTO users(name,email,password) VALUES(?,?,?)')
                 ->execute([$name, $email, password_hash($pass, PASSWORD_DEFAULT)]);
 
+            session_regenerate_id(true);
             $_SESSION['user'] = [
                 'id' => $pdo->lastInsertId(),
                 'name' => $name

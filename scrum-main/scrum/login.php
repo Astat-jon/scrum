@@ -15,10 +15,11 @@ $err = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $s = $pdo->prepare('SELECT * FROM users WHERE email=?');
-    $s->execute([trim($_POST['email'] ?? '')]);
+    $s->execute([strtolower(trim($_POST['email'] ?? ''))]);
     $u = $s->fetch();
 
     if ($u && password_verify($_POST['password'] ?? '', $u['password'])) {
+        session_regenerate_id(true);
         $_SESSION['user'] = [
             'id' => $u['id'],
             'name' => $u['name']

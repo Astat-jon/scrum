@@ -1,5 +1,14 @@
 <?php
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    $request_is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $request_is_https,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
     session_start();
 }
 
@@ -24,9 +33,15 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
     $pdo->exec('PRAGMA foreign_keys = ON');
-    $pdo->exec(file_get_contents(__DIR__ . '/database/sqlite-schema.sql'));
+    $has_schema = $pdo->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='users'")->fetchColumn();
+    if (!$has_schema) {
+        $pdo->exec(file_get_contents(__DIR__ . '/database/sqlite-schema.sql'));
+    }
+    $pdo->exec('CREATE TABLE IF NOT EXISTS app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
 
-    $pdo->beginTransaction();
+    $seed_version = $pdo->query("SELECT value FROM app_metadata WHERE key='demo_seed_version'")->fetchColumn();
+    if ($seed_version !== '1') {
+        $pdo->beginTransaction();
 
     $demo_accounts = [
         'owner@example.com' => ['DemoOwner2026!', 'Demo Product Owner'],
@@ -94,7 +109,10 @@ try {
         }
     }
 
-    $pdo->commit();
+        $pdo->prepare('INSERT OR REPLACE INTO app_metadata(key,value) VALUES(?,?)')
+            ->execute(['demo_seed_version', '1']);
+        $pdo->commit();
+    }
 } catch (Throwable $error) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
@@ -368,7 +386,10 @@ function user() {
 }
 
 function go($url) {
-    header('Location: ' . $url);
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
+    header('Location: ' . $url, true, 303);
     exit;
 }
 
