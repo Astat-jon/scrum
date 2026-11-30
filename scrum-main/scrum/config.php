@@ -25,7 +25,80 @@ try {
     ]);
     $pdo->exec('PRAGMA foreign_keys = ON');
     $pdo->exec(file_get_contents(__DIR__ . '/database/sqlite-schema.sql'));
+
+    $pdo->beginTransaction();
+
+    $demo_accounts = [
+        'owner@example.com' => ['DemoOwner2026!', 'Demo Product Owner'],
+        'master@example.com' => ['DemoMaster2026!', 'Demo Scrum Master'],
+        'member@example.com' => ['DemoMember2026!', 'Demo Team Member'],
+    ];
+    $demo_users = [];
+    $find_user = $pdo->prepare('SELECT id FROM users WHERE email=?');
+    $create_user = $pdo->prepare('INSERT INTO users(name,email,password) VALUES(?,?,?)');
+
+    foreach ($demo_accounts as $email => [$password, $name]) {
+        $find_user->execute([$email]);
+        $user_id = $find_user->fetchColumn();
+        if (!$user_id) {
+            $create_user->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
+            $user_id = $pdo->lastInsertId();
+        }
+        $demo_users[$email] = (int)$user_id;
+    }
+
+    $owner_id = $demo_users['owner@example.com'];
+    $find_project = $pdo->prepare('SELECT id FROM projects WHERE name=? AND owner_id=?');
+    $find_project->execute(['Demo Scrum Project', $owner_id]);
+    $project_id = $find_project->fetchColumn();
+    if (!$project_id) {
+        $pdo->prepare('INSERT INTO projects(name,description,owner_id) VALUES(?,?,?)')
+            ->execute(['Demo Scrum Project', 'A sample project for trying the Scrum board.', $owner_id]);
+        $project_id = $pdo->lastInsertId();
+    }
+    $project_id = (int)$project_id;
+
+    $add_member = $pdo->prepare('INSERT OR IGNORE INTO project_members(project_id,user_id,role) VALUES(?,?,?)');
+    $add_member->execute([$project_id, $owner_id, 'product_owner']);
+    $add_member->execute([$project_id, $demo_users['master@example.com'], 'scrum_master']);
+    $add_member->execute([$project_id, $demo_users['member@example.com'], 'member']);
+
+    $find_sprint = $pdo->prepare('SELECT id FROM sprints WHERE project_id=? AND name=?');
+    $find_sprint->execute([$project_id, 'Demo Sprint']);
+    $sprint_id = $find_sprint->fetchColumn();
+    if (!$sprint_id) {
+        $pdo->prepare('INSERT INTO sprints(project_id,name,goal,start_date,end_date,capacity,status) VALUES(?,?,?,?,?,?,?)')
+            ->execute([
+                $project_id,
+                'Demo Sprint',
+                'Try the task board and sprint workflow.',
+                date('Y-m-d'),
+                date('Y-m-d', strtotime('+14 days')),
+                21,
+                'active',
+            ]);
+        $sprint_id = $pdo->lastInsertId();
+    }
+    $sprint_id = (int)$sprint_id;
+
+    $find_task = $pdo->prepare('SELECT id FROM tasks WHERE project_id=? AND title=?');
+    $add_task = $pdo->prepare('INSERT INTO tasks(project_id,sprint_id,title,description,priority,points,assignee_id,created_by) VALUES(?,?,?,?,?,?,?,?)');
+    $demo_tasks = [
+        ['Explore the Scrum board', 'Try updating a task status and logging time.', 3, 3, $demo_users['member@example.com']],
+        ['Plan the next improvement', 'Add a task and adjust its story points.', 2, 5, null],
+    ];
+    foreach ($demo_tasks as [$title, $description, $priority, $points, $assignee_id]) {
+        $find_task->execute([$project_id, $title]);
+        if (!$find_task->fetchColumn()) {
+            $add_task->execute([$project_id, $sprint_id, $title, $description, $priority, $points, $assignee_id, $owner_id]);
+        }
+    }
+
+    $pdo->commit();
 } catch (Throwable $error) {
+    if (isset($pdo) && $pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     error_log('Application database initialization failed: ' . $error->getMessage());
     http_response_code(500);
     exit('The service is temporarily unavailable. Please try again later.');
