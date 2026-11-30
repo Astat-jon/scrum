@@ -1,16 +1,32 @@
-
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
 /* =========================================
    DATABASE CONNECTION
    ========================================= */
 
-$db_host = getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: 'localhost';
-$db_port = getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: '3306';
-$db_name = getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: 'scrum';
-$db_user = getenv('MYSQLUSER') ?: getenv('DB_USER') ?: 'root';
-$db_password = getenv('MYSQLPASSWORD') ?: getenv('DB_PASSWORD') ?: '';
+$db_url = getenv('MYSQL_URL') ?: getenv('DATABASE_URL');
+if ($db_url) {
+    $db_parts = parse_url($db_url);
+    $db_host = $db_parts['host'] ?? '';
+    $db_port = $db_parts['port'] ?? '3306';
+    $db_name = ltrim(rawurldecode($db_parts['path'] ?? ''), '/');
+    $db_user = rawurldecode($db_parts['user'] ?? '');
+    $db_password = rawurldecode($db_parts['pass'] ?? '');
+} else {
+    $db_host = getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: (getenv('RAILWAY_ENVIRONMENT') ? '' : 'localhost');
+    $db_port = getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: '3306';
+    $db_name = getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: 'scrum';
+    $db_user = getenv('MYSQLUSER') ?: getenv('DB_USER') ?: 'root';
+    $db_password = getenv('MYSQLPASSWORD') ?: getenv('DB_PASSWORD') ?: '';
+}
+
+if ($db_host === '') {
+    http_response_code(503);
+    exit('Database is not configured. Attach a Railway MySQL service and reference its connection variables in this service.');
+}
 
 $pdo = new PDO(
     "mysql:host={$db_host};port={$db_port};dbname={$db_name};charset=utf8mb4",
