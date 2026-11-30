@@ -4,39 +4,32 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 /* =========================================
-   DATABASE CONNECTION
+   SQLITE DATABASE
    ========================================= */
 
-$db_url = getenv('MYSQL_URL') ?: getenv('DATABASE_URL');
-if ($db_url) {
-    $db_parts = parse_url($db_url);
-    $db_host = $db_parts['host'] ?? '';
-    $db_port = $db_parts['port'] ?? '3306';
-    $db_name = ltrim(rawurldecode($db_parts['path'] ?? ''), '/');
-    $db_user = rawurldecode($db_parts['user'] ?? '');
-    $db_password = rawurldecode($db_parts['pass'] ?? '');
-} else {
-    $db_host = getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: (getenv('RAILWAY_ENVIRONMENT') ? '' : 'localhost');
-    $db_port = getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: '3306';
-    $db_name = getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: 'scrum';
-    $db_user = getenv('MYSQLUSER') ?: getenv('DB_USER') ?: 'root';
-    $db_password = getenv('MYSQLPASSWORD') ?: getenv('DB_PASSWORD') ?: '';
-}
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
 
-if ($db_host === '') {
-    http_response_code(503);
-    exit('Database is not configured. Attach a Railway MySQL service and reference its connection variables in this service.');
-}
+$database_path = getenv('SQLITE_PATH') ?: dirname(__DIR__) . '/data/scrum.sqlite';
+$database_dir = dirname($database_path);
 
-$pdo = new PDO(
-    "mysql:host={$db_host};port={$db_port};dbname={$db_name};charset=utf8mb4",
-    $db_user,
-    $db_password,
-    [
+try {
+    if (!is_dir($database_dir) && !mkdir($database_dir, 0775, true) && !is_dir($database_dir)) {
+        throw new RuntimeException('Unable to create the SQLite data directory.');
+    }
+
+    $pdo = new PDO('sqlite:' . $database_path, null, null, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ]
-);
+    ]);
+    $pdo->exec('PRAGMA foreign_keys = ON');
+    $pdo->exec(file_get_contents(__DIR__ . '/database/sqlite-schema.sql'));
+} catch (Throwable $error) {
+    error_log('Application database initialization failed: ' . $error->getMessage());
+    http_response_code(500);
+    exit('The service is temporarily unavailable. Please try again later.');
+}
 
 /* =========================================
    LANGUAGE SETTINGS

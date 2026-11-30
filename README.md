@@ -1,13 +1,11 @@
 # ASTAT SCRUM
 
-## Deploy on Railway
+## Deployment
 
-The repository keeps the PHP application in `scrum-main/scrum/`. The root `Dockerfile` builds that application, installs the PHP MySQL driver, and binds the web server to Railway's `PORT`.
+The app uses SQLite and creates its database and tables automatically on first start. No MySQL service or database variables are needed. The root Dockerfile installs PDO SQLite and starts the PHP app on Railway's assigned port.
 
-Add a Railway MySQL service and make its connection variables available to the web service. The app reads `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD`; it also accepts the equivalent `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` variables.
-
-Create the database tables by importing [`scrum-main/schema.sql`](scrum-main/schema.sql) into the configured database. The app expects the database name `scrum` if no database variable is set.
+By default the SQLite file is stored outside the web root at `/var/www/html/data/scrum.sqlite` inside the running container. Railway's filesystem is temporary, so add a volume mounted at `/var/www/html/data` if database contents must survive redeploys. The app hides internal errors from visitors and writes details to the server log.
 
 ## Local development
 
-Serve the `scrum-main/scrum/` directory with PHP and configure a MySQL database using the variables above. Import `scrum-main/schema.sql` before opening the app.
+Run PHP with the PDO SQLite extension enabled and serve the `scrum-main/scrum/` directory. The app creates the SQLite database automatically.

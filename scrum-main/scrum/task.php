@@ -107,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ));
             }
             else {
-                $pdo->prepare('UPDATE tasks SET status=?, done_at=' . ($st === 'done' ? 'NOW()' : 'NULL') . ' WHERE id=?')
+                $pdo->prepare('UPDATE tasks SET status=?, done_at=' . ($st === 'done' ? 'CURRENT_TIMESTAMP' : 'NULL') . ' WHERE id=?')
                     ->execute([$st, $tid]);
 
                 flash('ok', task_text('Ҳолат иваз шуд', 'Статус изменён'));

@@ -1,6 +1,7 @@
 FROM php:8.3-cli
 
-RUN docker-php-ext-install pdo_mysql
+RUN docker-php-ext-install pdo_sqlite
+RUN printf 'display_errors=Off\nlog_errors=On\n' > /usr/local/etc/php/conf.d/production.ini
 
 WORKDIR /var/www/html
 COPY scrum-main/ /var/www/html/
