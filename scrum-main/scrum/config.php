@@ -6,10 +6,16 @@ session_start();
    DATABASE CONNECTION
    ========================================= */
 
+$db_host = getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: 'localhost';
+$db_port = getenv('MYSQLPORT') ?: getenv('DB_PORT') ?: '3306';
+$db_name = getenv('MYSQLDATABASE') ?: getenv('DB_NAME') ?: 'scrum';
+$db_user = getenv('MYSQLUSER') ?: getenv('DB_USER') ?: 'root';
+$db_password = getenv('MYSQLPASSWORD') ?: getenv('DB_PASSWORD') ?: '';
+
 $pdo = new PDO(
-    'mysql:host=localhost;dbname=scrum;charset=utf8mb4',
-    'root',
-    '',
+    "mysql:host={$db_host};port={$db_port};dbname={$db_name};charset=utf8mb4",
+    $db_user,
+    $db_password,
     [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
